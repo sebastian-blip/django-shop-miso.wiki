@@ -1,13 +1,11 @@
-Welcome to the django-shop-miso wiki!
+
 # Identificación de un Escenario de Modernización de Software
 
 ## Integrantes
 
-* Nombre Integrante 1
-* Nombre Integrante 2
-* Nombre Integrante 3
-* Nombre Integrante 4
-
+* HECTOR VINICIO LOPEZ MOLINARES
+* MIGUEL ANGEL MORENO PAEZ
+* Sebastian Betancourth Zapata
 ---
 
 # 1. Motivación
@@ -427,4 +425,4 @@ Estas herramientas fueron empleadas para:
 * Mejorar la redacción técnica.
 * Generar versiones preliminares de diagramas y descripciones.
 
-Todo el contenido generado fue revisado, validado y ajustado por los integrantes del equipo antes de ser incorporado al entregable final.
+
