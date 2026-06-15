@@ -381,4 +381,3 @@ Estas herramientas se emplearon para:
 * Mejorar la redacción técnica.
 * Generar diagramas preliminares.
 
-Todo el contenido fue revisado, validado y ajustado por los integrantes del equipo antes de su incorporación al entregable final.
