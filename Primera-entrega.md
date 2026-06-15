@@ -5,31 +5,34 @@
 
 * HECTOR VINICIO LOPEZ MOLINARES
 * MIGUEL ANGEL MORENO PAEZ
-* Sebastian Betancourth Zapata
+* SEBASTIAN BETANCOURTH ZAPATA
+
 ---
 
 # 1. Motivación
 
-La evolución de las plataformas de comercio electrónico exige sistemas cada vez más escalables, mantenibles y capaces de integrarse con nuevos servicios digitales. Muchas aplicaciones desarrolladas bajo arquitecturas monolíticas presentan dificultades para evolucionar debido al incremento de la complejidad, el acoplamiento entre componentes y la necesidad de desplegar el sistema completo ante cualquier cambio.
+Las plataformas de comercio electrónico deben evolucionar constantemente para responder a nuevos requerimientos de negocio, integraciones con servicios externos y demandas de escalabilidad. A medida que estos sistemas crecen, las arquitecturas monolíticas pueden dificultar la incorporación de cambios, aumentar el acoplamiento entre componentes y elevar los costos de mantenimiento.
 
-Para este proyecto se seleccionó **Django SHOP**, un framework de comercio electrónico construido sobre Django que permite implementar catálogos de productos, carritos de compra, procesamiento de órdenes, pagos y mecanismos de envío.
+Para este proyecto se seleccionó **Django SHOP**, un framework de comercio electrónico desarrollado sobre Django que proporciona funcionalidades para la gestión de productos, clientes, carritos de compra, pagos y órdenes.
 
-Aunque Django SHOP posee una arquitectura modular y extensible, su despliegue tradicional se realiza como una aplicación monolítica. Esto puede dificultar la evolución independiente de ciertos componentes críticos del negocio, especialmente aquellos relacionados con el procesamiento de órdenes y la integración con servicios externos.
+Aunque Django SHOP ofrece una arquitectura modular y extensible, muchas implementaciones se despliegan como una única aplicación. Esto dificulta la evolución independiente de algunos componentes críticos y limita la adopción de arquitecturas más flexibles orientadas a servicios.
 
-La modernización propuesta busca evolucionar gradualmente la aplicación hacia una arquitectura más desacoplada basada en servicios independientes, conservando la lógica de negocio existente y reduciendo los riesgos asociados a una reescritura completa.
+La modernización propuesta busca mejorar la arquitectura de la aplicación mediante la desacoplación progresiva de componentes de negocio, manteniendo la funcionalidad existente y reduciendo el riesgo asociado a una reescritura completa.
 
-## Tecnología origen
+## Tecnología Origen
 
 * Python
-* Django Framework
+* Django
 * Django ORM
 * Django REST Framework
 * Arquitectura monolítica modular
 * PostgreSQL/MySQL
 
-## Estrategia de modernización
+## Estrategia de Modernización
 
-La estrategia seleccionada corresponde a una modernización incremental basada en refactorización progresiva utilizando el patrón **Strangler Fig**, permitiendo extraer funcionalidades específicas del monolito hacia nuevos servicios sin afectar el funcionamiento general de la plataforma.
+La estrategia seleccionada corresponde a **Revamp**, ya que se busca modernizar la arquitectura y mejorar la mantenibilidad del sistema sin reemplazar completamente la lógica de negocio existente.
+
+La propuesta consiste en evolucionar progresivamente algunos componentes del sistema hacia servicios independientes que puedan escalar y evolucionar de manera autónoma.
 
 ---
 
@@ -37,54 +40,55 @@ La estrategia seleccionada corresponde a una modernización incremental basada e
 
 ## 2.1 Tecnología Legada
 
-La tecnología legada seleccionada es **Django SHOP**, un framework de comercio electrónico construido sobre Django.
+La aplicación seleccionada está construida sobre Django SHOP, un framework open source para el desarrollo de plataformas de comercio electrónico basado en Django.
 
-De acuerdo con la documentación oficial del proyecto, Django SHOP fue diseñado bajo principios de extensibilidad, separación de responsabilidades y reutilización de componentes, permitiendo a cada comerciante implementar funcionalidades específicas mediante extensiones y plugins.
+Según su documentación oficial, Django SHOP fue diseñado siguiendo principios de extensibilidad, separación de responsabilidades y reutilización de componentes, permitiendo que cada implementación agregue funcionalidades específicas mediante extensiones y plugins.
 
-### Características principales
+### Características Principales
 
 * Framework desarrollado en Python.
 * Basado en Django.
 * Arquitectura modular.
-* Patrón MVT (Model - View - Template).
-* Uso de ORM para persistencia de datos.
-* Soporte para API REST.
+* Patrón MVT (Model – View – Template).
+* Persistencia mediante ORM.
+* Exposición de servicios REST.
 * Sistema extensible mediante plugins.
-* Soporte para catálogos de productos.
+* Gestión de productos y catálogo.
 * Gestión de carritos de compra.
 * Gestión de órdenes.
-* Integración de pagos.
-* Integración de métodos de envío.
+* Integración con pagos.
+* Integración con métodos de envío.
 
-### Principios arquitectónicos identificados
+### Principios Arquitectónicos
 
 #### Single Source of Truth
 
-La información se define una única vez y es reutilizada por los diferentes componentes del sistema.
+La información se define una única vez y es reutilizada por diferentes componentes del sistema.
 
 #### Separation of Concerns
 
-Las responsabilidades se encuentran distribuidas entre módulos especializados, facilitando el mantenimiento y la evolución.
+Las responsabilidades se encuentran distribuidas en módulos especializados.
 
 #### Inversion of Control
 
-Las decisiones específicas del negocio son delegadas a las implementaciones realizadas por el comerciante.
+Las decisiones de negocio específicas son delegadas a implementaciones particulares.
 
 #### Feature Completeness
 
-Las funcionalidades adicionales se implementan mediante extensiones sin modificar el núcleo del framework.
+Las nuevas funcionalidades se agregan mediante extensiones sin modificar el núcleo del framework.
 
 #### Minimalism
 
-El framework proporciona únicamente las funcionalidades fundamentales para construir una solución de comercio electrónico.
+El framework proporciona únicamente los componentes fundamentales necesarios para construir una solución de comercio electrónico.
 
 ---
 
 # 2.2 Arquitectura de la Tecnología Legada
 
-Django SHOP implementa una arquitectura basada en capas sobre Django, complementada mediante módulos especializados y plugins.
+Django SHOP implementa una arquitectura modular construida sobre Django.
 
 ## Arquitectura General
+
 ```mermaid
 flowchart TD
 
@@ -92,140 +96,96 @@ flowchart TD
 
     URL["URL Dispatcher"]
 
-    Views["Views
-    Catalog | Cart | Checkout | Orders | Auth"]
+    subgraph Presentation["Presentation Layer"]
+        Views["Views
+        Catalog | Cart | Checkout | Orders | Auth"]
+    end
 
-    Business["Business Layer
-    Products | Orders | Payments | Shipping
-    Modifiers | Search | Cascade"]
+    subgraph Business["Business Layer"]
+        Services["Products | Orders | Payments
+        Shipping | Modifiers | Search | Cascade"]
+    end
 
-    Models["Models"]
-
-    ORM["Database ORM"]
+    subgraph Data["Data Layer"]
+        Models["Models"]
+        ORM["Database ORM"]
+    end
 
     DB[("Base de Datos")]
 
     Client --> URL
     URL --> Views
-    Views --> Business
-    Business --> Models
+    Views --> Services
+    Services --> Models
     Models --> ORM
     ORM --> DB
 ```
 
-## Componentes identificados en el código
+### Componentes Identificados
 
-### Modelos
+#### Models
 
-Responsables de representar las entidades del dominio y gestionar la persistencia mediante el ORM de Django.
+Gestionan la persistencia de datos mediante el ORM de Django.
 
 ```text
 shop/models/
 ```
 
-### Vistas
+#### Views
 
-Implementan la lógica de presentación y exponen las funcionalidades de la aplicación.
+Implementan la lógica de presentación y exponen funcionalidades al usuario.
 
 ```text
 shop/views/
 ```
 
-Entre las vistas identificadas se encuentran:
+#### URLs
 
-* Catalog
-* Cart
-* Checkout
-* Orders
-* Authentication
-* Address Management
-
-### URLs
-
-Gestionan el enrutamiento de las solicitudes HTTP.
+Gestionan el enrutamiento de solicitudes HTTP.
 
 ```text
 shop/urls/
 ```
 
-### Serializers
+#### REST API
 
-Permiten la transformación de objetos para consumo mediante APIs REST.
-
-```text
-shop/serializers/
-```
-
-### Payment
-
-Gestiona la integración con mecanismos de pago.
-
-```text
-shop/payment/
-```
-
-### Shipping
-
-Gestiona las estrategias de envío.
-
-```text
-shop/shipping/
-```
-
-### Search
-
-Implementa funcionalidades de búsqueda dentro del catálogo.
-
-```text
-shop/search/
-```
-
-### Cart Modifiers
-
-Permiten modificar dinámicamente el cálculo de costos, impuestos, descuentos y otros valores asociados al carrito.
-
-```text
-shop/modifiers/
-```
-
-### REST API
-
-Expone funcionalidades mediante servicios REST.
+Permite exponer funcionalidades mediante servicios REST.
 
 ```text
 shop/rest/
 ```
 
-## Arquitectura por Fases del Negocio
+#### Payment
 
-La documentación oficial identifica tres grandes etapas dentro del sistema.
+Gestiona mecanismos de pago.
 
-### Shopping Phase
+```text
+shop/payment/
+```
 
-Incluye:
+#### Shipping
 
-* Navegación del catálogo.
-* Búsqueda de productos.
-* Gestión del carrito.
-* Aplicación de modificadores.
+Gestiona métodos de envío.
 
-### Checkout Phase
+```text
+shop/shipping/
+```
 
-Incluye:
+#### Search
 
-* Gestión de direcciones.
-* Selección de pagos.
-* Confirmación de compra.
-* Generación de órdenes.
+Implementa funcionalidades de búsqueda.
 
-### Fulfillment Phase
+```text
+shop/search/
+```
 
-Incluye:
+#### Modifiers
 
-* Seguimiento de pedidos.
-* Gestión de estados.
-* Procesamiento posterior a la compra.
-* Integración con eventos externos.
+Permiten modificar dinámicamente el cálculo de impuestos, descuentos y costos asociados al carrito.
+
+```text
+shop/modifiers/
+```
 
 ---
 
@@ -239,7 +199,7 @@ Django SHOP
 
 Django SHOP es un framework open source para la construcción de plataformas de comercio electrónico sobre Django.
 
-La aplicación proporciona funcionalidades para administrar productos, clientes, carritos de compra, pagos, envíos y órdenes, permitiendo a los desarrolladores construir soluciones de e-commerce altamente personalizables.
+Proporciona funcionalidades para administrar productos, clientes, carritos de compra, pagos, envíos y órdenes, permitiendo construir soluciones de comercio electrónico altamente personalizables.
 
 ## Funcionalidades Principales
 
@@ -254,8 +214,8 @@ La aplicación proporciona funcionalidades para administrar productos, clientes,
 
 * Registro.
 * Inicio de sesión.
-* Direcciones.
-* Perfil de usuario.
+* Administración de perfiles.
+* Gestión de direcciones.
 
 ### Gestión de Carrito
 
@@ -263,7 +223,7 @@ La aplicación proporciona funcionalidades para administrar productos, clientes,
 * Eliminación de productos.
 * Actualización de cantidades.
 
-### Procesamiento de Órdenes
+### Gestión de Órdenes
 
 * Creación de pedidos.
 * Consulta de pedidos.
@@ -280,7 +240,7 @@ La aplicación proporciona funcionalidades para administrar productos, clientes,
 
 ### Administración
 
-* Gestión desde Django Admin.
+* Gestión mediante Django Admin.
 
 ## Repositorio Utilizado
 
@@ -298,13 +258,13 @@ https://github.com/awesto/django-shop
 
 ## Tamaño de la Aplicación
 
-Se realizó un análisis inicial del código fuente obteniendo aproximadamente:
+Se realizó un análisis del código fuente obteniendo aproximadamente:
 
 ```text
-15.008 líneas de código Python
+15008 líneas de código Python
 ```
 
-Por lo tanto, la aplicación cumple ampliamente con el requisito mínimo de 2.000 líneas de código establecido para el proyecto.
+La aplicación supera ampliamente el requisito mínimo de 2000 líneas de código establecido para el proyecto.
 
 ---
 
@@ -312,34 +272,30 @@ Por lo tanto, la aplicación cumple ampliamente con el requisito mínimo de 2.00
 
 ## Componente Seleccionado
 
-Se selecciona el módulo de gestión de órdenes como candidato para el experimento de modernización.
+Se propone modernizar inicialmente el módulo de gestión de órdenes.
 
-Componentes asociados:
+### Justificación
 
-```text
-shop/views/order.py
-shop/models/
-shop/serializers/
-shop/rest/
-```
-
-## Justificación
-
-La gestión de órdenes representa uno de los procesos más críticos del negocio debido a que:
+La gestión de órdenes representa uno de los procesos más importantes del negocio debido a que:
 
 * Centraliza el proceso de compra.
 * Interactúa con pagos y envíos.
-* Posee límites funcionales bien definidos.
+* Posee límites funcionales claramente definidos.
 * Puede evolucionar de forma independiente.
-* Permite aplicar estrategias de extracción progresiva.
+* Permite validar la viabilidad de una arquitectura más desacoplada.
 
 ## Arquitectura Objetivo
+
 ```mermaid
 flowchart TD
-    A["Django SHOP<br/>Monolito"]
+    A["Django SHOP
+Monolito"]
 
-    B["Order Service<br/>FastAPI"]
-    C["Notification<br/>Service"]
+    B["Order Service
+FastAPI"]
+
+    C["Notification
+Service"]
 
     D["PostgreSQL"]
 
@@ -389,40 +345,40 @@ GET /orders
 
 # 5. Beneficios Esperados
 
-* Reducción del acoplamiento.
 * Mayor mantenibilidad.
-* Escalabilidad independiente.
-* Despliegues más simples.
-* Integración más sencilla con servicios cloud.
-* Evolución progresiva sin reescritura completa.
-* Reducción de riesgos durante la modernización.
+* Menor acoplamiento entre componentes.
+* Evolución independiente de módulos.
+* Mejor escalabilidad.
+* Facilidad de integración con nuevos servicios.
+* Preparación para arquitecturas orientadas a servicios.
+* Reducción del riesgo frente a una migración completa.
 
 ---
 
 # 6. Riesgos de la Modernización
 
-* Complejidad temporal durante la coexistencia entre monolito y microservicios.
-* Incremento en la complejidad operacional.
-* Necesidad de sincronización de datos.
-* Mayor esfuerzo de pruebas e integración.
+* Complejidad durante la coexistencia entre componentes modernizados y componentes legados.
+* Necesidad de mantener compatibilidad entre servicios.
+* Mayor complejidad operativa inicial.
+* Incremento en las actividades de pruebas e integración.
 
 ---
 
 # 7. Uso de Inteligencia Artificial Generativa
 
-Para el desarrollo de este trabajo se utilizaron herramientas de Inteligencia Artificial Generativa como apoyo en actividades de investigación, comprensión de conceptos, análisis arquitectónico y redacción técnica.
+Para el desarrollo de este trabajo se utilizaron herramientas de Inteligencia Artificial Generativa como apoyo para investigación, análisis arquitectónico y redacción técnica.
 
 Las herramientas utilizadas fueron:
 
 * ChatGPT
 * NotebookLM
 
-Estas herramientas fueron empleadas para:
+Estas herramientas se emplearon para:
 
 * Comprender conceptos relacionados con modernización de software.
 * Analizar la arquitectura de Django SHOP.
 * Organizar la estructura del documento.
 * Mejorar la redacción técnica.
-* Generar versiones preliminares de diagramas y descripciones.
+* Generar diagramas preliminares.
 
-
+Todo el contenido fue revisado, validado y ajustado por los integrantes del equipo antes de su incorporación al entregable final.
