@@ -88,44 +88,32 @@ Django SHOP implementa una arquitectura basada en capas sobre Django, complement
 
 ## Arquitectura General
 
-```text
-+------------------------------------------------+
-|                  Cliente Web                   |
-+------------------------+-----------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                 URL Dispatcher                 |
-+------------------------------------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                     Views                      |
-| Catalog | Cart | Checkout | Orders | Auth      |
-+------------------------------------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                  Business Layer                |
-| Products | Orders | Payments | Shipping        |
-| Modifiers | Search | Cascade                  |
-+------------------------------------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                     Models                     |
-+------------------------------------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                  Database ORM                  |
-+------------------------------------------------+
-                         |
-                         v
-+------------------------------------------------+
-|                  Base de Datos                 |
-+------------------------------------------------+
-```
+```mermaid
+flowchart TD
+
+    Client["Cliente Web"]
+
+    URL["URL Dispatcher"]
+
+    Views["Views
+    Catalog | Cart | Checkout | Orders | Auth"]
+
+    Business["Business Layer
+    Products | Orders | Payments | Shipping
+    Modifiers | Search | Cascade"]
+
+    Models["Models"]
+
+    ORM["Database ORM"]
+
+    DB[("Base de Datos")]
+
+    Client --> URL
+    URL --> Views
+    Views --> Business
+    Business --> Models
+    Models --> ORM
+    ORM --
 
 ## Componentes identificados en el código
 
@@ -348,8 +336,7 @@ La gestión de órdenes representa uno de los procesos más críticos del negoci
 * Permite aplicar estrategias de extracción progresiva.
 
 ## Arquitectura Objetivo
-
-```mermeid
+```mermaid
 flowchart TD
     A["Django SHOP<br/>Monolito"]
 
