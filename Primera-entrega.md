@@ -85,7 +85,6 @@ El framework proporciona únicamente las funcionalidades fundamentales para cons
 Django SHOP implementa una arquitectura basada en capas sobre Django, complementada mediante módulos especializados y plugins.
 
 ## Arquitectura General
-
 ```mermaid
 flowchart TD
 
@@ -111,7 +110,8 @@ flowchart TD
     Views --> Business
     Business --> Models
     Models --> ORM
-    ORM --
+    ORM --> DB
+```
 
 ## Componentes identificados en el código
 
